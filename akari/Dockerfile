@@ -13,7 +13,7 @@ FROM alpine:3.23@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a50
 WORKDIR /app
 RUN --mount=type=secret,id=proxy_ca \
     if [ -f /run/secrets/proxy_ca ]; then export SSL_CERT_FILE=/run/secrets/proxy_ca; fi; \
-    apk add --no-cache git=2.52.0-r0 && \
+    apk add --no-cache git=2.52.1-r0 && \
     addgroup -g 1000 akari && \
     adduser -D -u 1000 -G akari akari && \
     mkdir /data && chown akari:akari /data

@@ -1,0 +1,347 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": [
+        "v1"
+      ]
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "listen",
+        "discuss",
+        "create",
+        "remind",
+        "change",
+        "cancel",
+        "correct",
+        "forget",
+        "ambiguous",
+        "self"
+      ]
+    },
+    "sourceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 96
+      },
+      "maxItems": 6,
+      "minItems": 1
+    },
+    "affects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "joy",
+              "surprise",
+              "worry",
+              "relief",
+              "disappointment",
+              "interest"
+            ]
+          },
+          "stimulus": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "target",
+          "kind",
+          "stimulus"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3,
+      "minItems": 0
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "listen",
+              "reply",
+              "ask",
+              "create",
+              "continue",
+              "share",
+              "rest",
+              "wait",
+              "schedule"
+            ]
+          },
+          "goalId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "interest": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "contribution": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "need": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "avoidance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "initiative": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "continuity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "interruption": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "effort": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "switchCost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "kind",
+          "goalId",
+          "expected",
+          "interest",
+          "contribution",
+          "need",
+          "avoidance",
+          "initiative",
+          "continuity",
+          "interruption",
+          "effort",
+          "switchCost"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4,
+      "minItems": 1
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "remind",
+              "change",
+              "cancel",
+              "correct",
+              "forget"
+            ]
+          },
+          "sourceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "targetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "timeQuote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "repeat": {
+            "type": "string",
+            "enum": [
+              "once",
+              "daily",
+              "weekly",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "sourceId",
+          "targetId",
+          "quote",
+          "timeQuote",
+          "repeat"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4,
+      "minItems": 0
+    },
+    "memory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "episode",
+              "fact",
+              "prediction",
+              "habit",
+              "history",
+              "impression"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96
+            },
+            "maxItems": 6,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "kind",
+          "text",
+          "sourceIds"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3,
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "temperament",
+              "value",
+              "preference",
+              "habit",
+              "relationship",
+              "confidence"
+            ]
+          },
+          "axis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 96
+          },
+          "target": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96
+            },
+            "maxItems": 6,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "scope",
+          "axis",
+          "target",
+          "sourceIds"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 2,
+      "minItems": 0
+    }
+  },
+  "required": [
+    "version",
+    "intent",
+    "sourceIds",
+    "affects",
+    "candidates",
+    "requests",
+    "memory",
+    "evidence"
+  ],
+  "additionalProperties": false
+}
