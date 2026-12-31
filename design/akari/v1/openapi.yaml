@@ -1653,9 +1653,12 @@ components:
           type: integer
           minimum: 1
         ownerName:
-          type: string
-          minLength: 1
-          maxLength: 60
+          description: 初期設定前は null。初期化後は本人が設定した呼び名。
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 60
+          - type: 'null'
         traits:
           type: array
           items:

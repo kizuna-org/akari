@@ -14,7 +14,8 @@ Go モジュール内のパッケージ案。依存は外側から内側へ向�
 | 起動箇所 | 設定検証、移行、単一起動、依存の接続、終了 | 会話や性格の判断 |
 
 一つの Akari を示す `akari_id`、認証済みの行為者 `actor_id`、会話の場 `space_id`、個別の話題 `thread_id` を分ける。
-一人分の DB を独立させ、本人と参加者の区別はその中に持つ。名前や表示文字列を識別に使わない。
+初回の参加者は account の本人と Akari の二者に固定する。messages.role の owner は account.actor_id、akari は account.akari_id に対応し、system はホストの発行を表す。名前や表示文字列を識別に使わない。
+複数人対応を追加する際は、参加者とその版、発言者の ID を永続化し、生成と配達の直前に対象を照合する。
 
 ## 入力と確定
 
@@ -58,7 +59,7 @@ Go モジュール内のパッケージ案。依存は外側から内側へ向�
 | artifacts | unique(artifact_id, version) | 下書きと試作の本文参照、所有者、用途、使用した素材、関連する目標 |
 | receipts | unique(actor_id, idempotency_key) | 要求の照合情報、受信連番、処理状態、結果参照。受付後の再提出を識別 |
 | self_state | 単一行、revision | 最終更新時刻、気分、余力、欲求、注意 |
-| threads | thread_id、revision | 場、参加者と版、未応答範囲、発言制約 |
+| threads | thread_id、revision | 場、話題の版、未応答範囲、発言制約 |
 | traits | unique(scope, subject_id, axis) | 初期値、現在値、変わりやすさ、設定版 |
 | memories / evidence | memory_id / evidence_id | 根拠、出来事、派生関係、状態。[学習設計](learning.md)参照 |
 | dependencies | unique(parent_id, child_id) | 記憶、根拠、生成物、約束の参照関係。失効時に親から子をたどる |
