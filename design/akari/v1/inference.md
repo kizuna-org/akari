@@ -91,6 +91,8 @@ wait、rest、確定通知、管理操作には生成文不要。期限のある
 
 ## Gemini アダプター
 
+[Gemini Neon の公式ガイド](https://aistudio.google.com/docs/whats-new-gemini-4-neon)では、有料 Gemini API の GenerateContent と Interactions の両方が対象。Neon は LOW の思考レベルに対応する。実装後は本人が許可した有料プロジェクトで接続を確認する。
+
 - [GenerateContent](https://aistudio.google.com/api-reference/generate-content) を `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-neon:generateContent` に POST する。サーバーから [API キー](https://aistudio.google.com/docs/api-key)を x-goog-api-key に設定する。URL に秘密値を付けない。
 - 非ストリーミング、候補数 1、[thinkingLevel](https://docs.cloud.google.com/gemini/platform/models/start/get-started-with-gemini-4) は LOW、maxOutputTokens は下表。tools は付けない。
   [構造化出力](https://aistudio.google.com/docs/structured-output)の application/json と段階ごとのスキーマを使う。未対応の制約は送信定義から省いてもホストで完全な JSON Schema を適用する。
