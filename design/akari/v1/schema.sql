@@ -26,6 +26,19 @@ CREATE TABLE dependencies (
   PRIMARY KEY(parent_id,child_id), CHECK(parent_id<>child_id)
 ) STRICT;
 CREATE INDEX dependencies_child ON dependencies(child_id);
+CREATE TRIGGER dependencies_no_cycle BEFORE INSERT ON dependencies BEGIN
+  SELECT RAISE(ABORT,'dependency cycle') WHERE EXISTS (
+    WITH RECURSIVE descendants(id) AS (
+      SELECT NEW.child_id
+      UNION
+      SELECT d.child_id FROM dependencies d JOIN descendants r ON d.parent_id=r.id
+    )
+    SELECT 1 FROM descendants WHERE id=NEW.parent_id
+  );
+END;
+CREATE TRIGGER dependencies_no_update BEFORE UPDATE ON dependencies BEGIN
+  SELECT RAISE(ABORT,'replace dependency through delete and insert');
+END;
 CREATE TABLE revocations (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, target_id TEXT NOT NULL,
   revision INTEGER NOT NULL, revoked_at INTEGER NOT NULL, exported_at INTEGER,
@@ -161,6 +174,7 @@ CREATE TABLE budget_limits (
   day_limit INTEGER NOT NULL CHECK(day_limit>=0), month_limit INTEGER NOT NULL CHECK(month_limit>=0),
   per_call INTEGER NOT NULL CHECK(per_call>=0), revision INTEGER NOT NULL
 ) STRICT;
+-- The total limit is checked against the sum of all owner and self rows.
 CREATE TABLE usage_ledger (
   job_id TEXT PRIMARY KEY REFERENCES jobs, bucket TEXT NOT NULL REFERENCES budget_limits CHECK(bucket IN ('owner','self')),
   reserved INTEGER NOT NULL CHECK(reserved>=0), actual INTEGER CHECK(actual>=0),

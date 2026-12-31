@@ -810,6 +810,27 @@ paths:
                 targetRevision:
                   type: integer
                   minimum: 1
+                conditions:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    destination:
+                      type: string
+                      minLength: 1
+                      maxLength: 200
+                      description: 設定済みのモデル提供先、本人の受信箱、またはローカル実行の識別子。
+                    purposes:
+                      type: array
+                      minItems: 1
+                      uniqueItems: true
+                      items:
+                        type: string
+                        enum: [chat, memory, self, notification]
+                    occurrence:
+                      type: integer
+                      minimum: 1
+                      description: 一回限りの通知の許可または連絡条件の例外で必須。
+                  required: [destination, purposes]
                 expiresAt:
                   anyOf:
                   - type: string
@@ -819,6 +840,7 @@ paths:
               - scope
               - targetId
               - targetRevision
+              - conditions
               - expiresAt
   /grants/{id}:
     delete:
