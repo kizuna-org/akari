@@ -57,7 +57,7 @@ Go モジュール内のパッケージ案。依存は外側から内側へ向�
 | notifications | unique(commitment_id, occurrence, purpose) | 本人、本文参照、配達時刻、既読時刻、元の依頼の版 |
 | artifacts | unique(artifact_id, version) | 下書きと試作の本文参照、所有者、用途、使用した素材、関連する目標 |
 | receipts | unique(actor_id, idempotency_key) | 要求の照合情報、受信連番、処理状態、結果参照。受付後の再提出を識別 |
-| self_state | 単一行、revision | 最終更新時刻、気分、余力、欲求、注意、停止世代 |
+| self_state | 単一行、revision | 最終更新時刻、気分、余力、欲求、注意 |
 | threads | thread_id、revision | 場、参加者と版、未応答範囲、発言制約 |
 | traits | unique(scope, subject_id, axis) | 初期値、現在値、変わりやすさ、設定版 |
 | memories / evidence | memory_id / evidence_id | 根拠、出来事、派生関係、状態。[学習設計](learning.md)参照 |
@@ -68,7 +68,7 @@ Go モジュール内のパッケージ案。依存は外側から内側へ向�
 | wakeups | unique(owner_kind, owner_id, generation, occurrence) | 次回時刻、発火条件、失効時刻。未処理の次回時刻に索引 |
 | jobs | job_id、入力と用途の一意キー | 計算の種類、参照版、期限、作業中の有効期限 |
 | grants / operations | grant_id / operation_id、操作の重複防止キー | 許可範囲、実行状態、照合先。[実行制御](effects.md)参照 |
-| control / audit | 設定版 / 連番 | 休止設定、予算、変更者、変更理由、結果区分。機密本文を含めない |
+| control / audit | 設定版 / 連番 | 休止設定、停止世代、変更者、変更理由、結果区分。機密本文を含めない |
 
 初期は SQLite の WAL と同期書き込みを有効にし、外部キーを検査する。保存先が読み取り専用、容量不足、移行未完了なら新たな副作用を止める。
 履歴の全再生を通常起動の条件にせず、確定した現在状態と未完の仕事を読む。学習の再計算に必要な根拠は別に保持する。

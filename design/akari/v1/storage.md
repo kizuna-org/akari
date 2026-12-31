@@ -15,6 +15,14 @@
 - JSON は Go で型と必須項目を検査する。content.purposes は chat、memory、model、notification、self の許可集合。self_state.needs は curiosity、creation、sharing、order、rest の 0〜1。jobs.versions は対象 ID と版、停止世代、モデルと設定の版。commitments.schedule は [Schedule](openapi.yaml) に一致させる。
 - 本文、題名、試作、生成結果、人に見せる理由はすべて content を参照する。goals.detail_ref は目的・完了条件・必要な情報、checkpoint_ref は現在の到達点・次の一歩・中断理由。非公開の推論全文を保存しない。本文の一覧検索は対象を絞った後に行い、別の全文検索 DB は作らない。
 
+## 初期化
+
+`akari init` は DDL 適用後、公開前の新規 DB に account、control、self_state と budget_limits の total、owner、self を一つの取引で登録する。
+account はローカルの本人識別子と生成した ID を使う。control は revision=1、停止世代=0、任意の連絡と自発活動は未許可で開始する。
+self_state は revision=1、profile_revision=1 とし、初期状態と予算は認知設計・推論設計の初期値を使う。
+既存 DB では初期値を再適用しない。必須行が欠ける DB は起動時に拒否する。
+許可の登録では対象の現在版を検査して grants.target_revision に保存し、操作開始時に対象の版を再照合する。
+
 ## 更新単位
 
 | 入力 | 同時に確定するもの | 失敗時 |

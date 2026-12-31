@@ -136,7 +136,8 @@ CREATE TABLE jobs (
 ) STRICT;
 CREATE TABLE grants (
   id TEXT PRIMARY KEY, revision INTEGER NOT NULL, scope TEXT NOT NULL CHECK(scope IN ('model','autonomy','notify')),
-  target_id TEXT NOT NULL, conditions_ref TEXT NOT NULL REFERENCES content, source_seq INTEGER NOT NULL REFERENCES inbox,
+  target_id TEXT NOT NULL, target_revision INTEGER NOT NULL CHECK(target_revision>0),
+  conditions_ref TEXT NOT NULL REFERENCES content, source_seq INTEGER NOT NULL REFERENCES inbox,
   valid_until INTEGER, revoked_at INTEGER
 ) STRICT;
 CREATE TABLE operations (
